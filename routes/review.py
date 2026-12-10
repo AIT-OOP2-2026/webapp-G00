@@ -46,6 +46,7 @@ def edit(review_id):
         review.rating = request.form["rating"]
         review.difficulty = request.form["difficulty"]
         review.comment = request.form["comment"]
+        review.review_date = datetime.now()
         review.save()
         return redirect(url_for("review.list"))
 
