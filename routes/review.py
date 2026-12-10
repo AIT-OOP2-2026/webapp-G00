@@ -34,18 +34,21 @@ def add():
     return render_template("review_add.html", students=students, lectures=lectures)
 
 
-@review_bp.route("/edit/<int:order_id>", methods=["GET", "POST"])
-def edit(order_id):
-    order = Order.get_or_none(Order.id == order_id)
-    if not order:
+@review_bp.route("/edit/<int:review_id>", methods=["GET", "POST"])
+def edit(review_id):
+    review = Review.get_or_none(Review.id == review_id)
+    if not review:
         return redirect(url_for("review.list"))
 
     if request.method == "POST":
-        order.user = request.form["user_id"]
-        order.product = request.form["product_id"]
-        order.save()
+        review.student_id = request.form["student_id"]
+        review.lecture_id = request.form["lecture_id"]
+        review.rating = request.form["rating"]
+        review.difficulty = request.form["difficulty"]
+        review.comment = request.form["comment"]
+        review.save()
         return redirect(url_for("review.list"))
 
-    users = User.select()
-    products = Product.select()
-    return render_template("order_edit.html", order=order, users=users, products=products)
+    students = Student.select()
+    lectures = Lecture.select()
+    return render_template("review_edit.html", review=review, students=students, lectures=lectures)
