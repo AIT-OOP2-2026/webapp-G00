@@ -44,8 +44,36 @@ $ python app.py
 ## 決め事
 
 ### ファイル構成
+```text
+webapp-G16/
+├── app.py                  # アプリ全体の起動・Blueprint登録
+├── models/                 # データベースのテーブル定義（Peewee）
+│   ├── __init__.py         # モデルの初期化・DBテーブル作成
+│   ├── db.py               # SQLiteデータベース接続設定
+│   ├── user.py             # 読者モデル：名前・年齢・性別
+│   ├── book.py             # 本モデル：タイトル・ジャンル
+│   └── log.py              # 読書記録モデル：読者・本・記録日時
+├── routes/                 # 各画面のURLルーティング・処理
+│   ├── __init__.py         # Blueprintのまとめ
+│   ├── user.py             # 読者の表示・登録・編集処理
+│   ├── book.py             # 本の表示・登録・編集処理
+│   └── log.py              # 読書記録の表示・登録・編集処理
+├── templates/              # HTMLテンプレート
+│   ├── index.html          # トップページ
+│   ├── user_list.html      # 読者一覧画面
+│   ├── user_add.html       # 読者登録画面
+│   ├── user_edit.html      # 読者編集画面
+│   ├── book_list.html      # 本一覧画面
+│   ├── book_add.html       # 本登録画面
+│   ├── book_edit.html      # 本編集画面
+│   ├── log_list.html       # 読書記録一覧画面
+│   ├── log_add.html        # 読書記録登録画面
+│   └── log_edit.html       # 読書記録編集画面
+└── static/                 # CSSなどの静的ファイル
+    └── base-style.css      # 共通スタイルシート
+```
 
-###　ブランチの切り方
+### ブランチの切り方
 - 作業ブランチ feature/K99999-機能名
 - README等編集 docs/K99999-readmeとか
 - バグ修正　fix/K99999-バグ名
@@ -79,3 +107,4 @@ product_edit.html
 user_edit.html
 ルート処理（routes/）:
 order.py、product.py、user.py の中にある 編集（edit など、GET表示＋POST更新） の処理
+
