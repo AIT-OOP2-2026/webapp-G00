@@ -74,8 +74,8 @@ order.py、product.py、user.py の中にある 新規追加（add など、GET�
 
 編集担当（K25067 既存データの変更・保存）
 HTML（templates/）:
-order_edit.html
-product_edit.html
+log_edit.html
+book_edit.html
 user_edit.html
 ルート処理（routes/）:
-order.py、product.py、user.py の中にある 編集（edit など、GET表示＋POST更新） の処理
+log.py、book.py、user.py の中にある 編集（edit など、GET表示＋POST更新） の処理
