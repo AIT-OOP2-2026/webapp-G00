@@ -1,0 +1,51 @@
+from flask import Blueprint, render_template, request, redirect, url_for
+from models import Review, Student, Lecture
+from datetime import datetime
+
+# Blueprintの作成
+review_bp = Blueprint("review", __name__, url_prefix="/reviews")
+
+
+@review_bp.route("/")
+def list():
+    reviews = Review.select()
+    return render_template("review_list.html", title="落単レビュー一覧", items=reviews)
+
+
+@review_bp.route("/add", methods=["GET", "POST"])
+def add():
+    if request.method == "POST":
+        student_id = request.form["student_id"]
+        lecture_id = request.form["lecture_id"]
+        rating = request.form["rating"]
+        difficulty = request.form["difficulty"]
+        comment = request.form["comment"]
+        review_date = datetime.now()
+
+        # エラーハンドリング
+        try:
+            Review.create(student_id=student_id, lecture_id=lecture_id, rating=rating, difficulty=difficulty, comment=comment, review_date=review_date)
+        except Exception as e:
+            print(f"Error creating review: {e}")
+        return redirect(url_for("review.list"))
+
+    students = Student.select()
+    lectures = Lecture.select()
+    return render_template("review_add.html", students=students, lectures=lectures)
+
+
+@review_bp.route("/edit/<int:order_id>", methods=["GET", "POST"])
+def edit(order_id):
+    order = Order.get_or_none(Order.id == order_id)
+    if not order:
+        return redirect(url_for("review.list"))
+
+    if request.method == "POST":
+        order.user = request.form["user_id"]
+        order.product = request.form["product_id"]
+        order.save()
+        return redirect(url_for("review.list"))
+
+    users = User.select()
+    products = Product.select()
+    return render_template("order_edit.html", order=order, users=users, products=products)
