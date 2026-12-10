@@ -9,7 +9,7 @@ review_bp = Blueprint("review", __name__, url_prefix="/reviews")
 @review_bp.route("/")
 def list():
     reviews = Review.select()
-    return render_template("review_list.html", title="落単レビュー一覧", items=reviews)
+    return render_template("review_list.html", title="レビュー一覧", items=reviews)
 
 
 @review_bp.route("/add", methods=["GET", "POST"])
