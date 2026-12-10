@@ -11,7 +11,7 @@ class Review(Model):
     lecture_id = ForeignKeyField(Lecture, backref="reviews")
     rating = IntegerField(constraints=[Check("rating >= 1 AND rating <= 5")])
     difficulty = IntegerField(constraints=[Check("difficulty >= 1 AND difficulty <= 5")])
-    comment = TextField()
+    comment = TextField(default="")
     review_date = DateTimeField()
 
     class Meta:
