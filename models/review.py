@@ -8,8 +8,8 @@ class Review(Model):
     # idを自動生成
     id = AutoField()
     # 逆参照できるように(student.reviewsでレビュー一覧を表示できるらしいよ)
-    student_id = ForeignKeyField(Student, backref="reviews")
-    lecture_id = ForeignKeyField(Lecture, backref="reviews")
+    student = ForeignKeyField(Student, backref="reviews")
+    lecture = ForeignKeyField(Lecture, backref="reviews")
     # 1から5
     rating = IntegerField(constraints=[Check("rating >= 1 AND rating <= 5")])
     difficulty = IntegerField(constraints=[Check("difficulty >= 1 AND difficulty <= 5")])
