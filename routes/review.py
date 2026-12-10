@@ -14,12 +14,14 @@ def list():
 
 @review_bp.route("/add", methods=["GET", "POST"])
 def add():
+    # POSTならデータ作成
     if request.method == "POST":
         student_id = request.form["student_id"]
         lecture_id = request.form["lecture_id"]
         rating = request.form["rating"]
         difficulty = request.form["difficulty"]
         comment = request.form["comment"]
+        # レビューは現在日時
         review_date = datetime.now()
 
         # エラーハンドリング
@@ -29,6 +31,7 @@ def add():
             print(f"Error creating review: {e}")
         return redirect(url_for("review.list"))
 
+    # ページを送りつける
     students = Student.select()
     lectures = Lecture.select()
     return render_template("review_add.html", students=students, lectures=lectures)
@@ -36,18 +39,26 @@ def add():
 
 @review_bp.route("/edit/<int:review_id>", methods=["GET", "POST"])
 def edit(review_id):
+    # データがないなら戻る
     review = Review.get_or_none(Review.id == review_id)
     if not review:
         return redirect(url_for("review.list"))
 
+    # POSTならデータ作成
     if request.method == "POST":
         review.student_id = request.form["student_id"]
         review.lecture_id = request.form["lecture_id"]
         review.rating = request.form["rating"]
         review.difficulty = request.form["difficulty"]
         review.comment = request.form["comment"]
+        # レビューは現在日時
         review.review_date = datetime.now()
-        review.save()
+
+        # エラーハンドリング
+        try:
+            review.save()
+        except Exception as e:
+            print(f"Error editing review: {e}")
         return redirect(url_for("review.list"))
 
     students = Student.select()
