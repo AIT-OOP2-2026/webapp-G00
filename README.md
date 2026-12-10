@@ -58,11 +58,11 @@ $ python app.py
 表示担当（K25045 一覧・トップ画面）
 HTML（templates/）:
 index.html
-order_list.html
-product_list.html
+log_list.html
+book_list.html
 user_list.html
 ルート処理（routes/）:
-order.py、product.py、user.py の中にある 一覧表示（list など） の処理
+log.py、book.py、user.py の中にある 一覧表示（list など） の処理
 
 登録担当（K25043 新規作成・フォーム送信）
 HTML（templates/）:
