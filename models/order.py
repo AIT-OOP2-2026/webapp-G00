@@ -1,11 +1,11 @@
 from peewee import Model, ForeignKeyField, DateTimeField
 from .db import db
 from .user import User
-from .product import Product
+from .equipment import Equipment
 
 class Order(Model):
     user = ForeignKeyField(User, backref='orders')
-    product = ForeignKeyField(Product, backref='orders')
+    Equipment = ForeignKeyField(Equipment, backref='orders')
     order_date = DateTimeField()
 
     class Meta:

@@ -1,5 +1,5 @@
 from flask import Blueprint, render_template, request, redirect, url_for
-from models import Order, User, Product
+from models import Order, User, Equipment
 from datetime import datetime
 
 # Blueprintの作成
@@ -16,14 +16,14 @@ def list():
 def add():
     if request.method == 'POST':
         user_id = request.form['user_id']
-        product_id = request.form['product_id']
+        equipment_id = request.form['equipment_id']
         order_date = datetime.now()
-        Order.create(user=user_id, product=product_id, order_date=order_date)
+        Order.create(user=user_id, equipment=equipment_id, order_date=order_date)
         return redirect(url_for('order.list'))
     
     users = User.select()
-    products = Product.select()
-    return render_template('order_add.html', users=users, products=products)
+    equipments = Equipment.select()
+    return render_template('order_add.html', users=users, equipments=equipments)
 
 
 @order_bp.route('/edit/<int:order_id>', methods=['GET', 'POST'])
@@ -34,10 +34,10 @@ def edit(order_id):
 
     if request.method == 'POST':
         order.user = request.form['user_id']
-        order.product = request.form['product_id']
+        order.equipment = request.form['equipment_id']
         order.save()
         return redirect(url_for('order.list'))
 
     users = User.select()
-    products = Product.select()
-    return render_template('order_edit.html', order=order, users=users, products=products)
+    equipments = Equipment.select()
+    return render_template('order_edit.html', order=order, users=users, equipments=equipments)
